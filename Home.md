@@ -26,13 +26,11 @@ Install from [PyPi](https://pypi.org/project/ploosh/) package manager:
 pip install ploosh
 ```
 
-:warning: To use Microsoft SQL Server connector on linux please follow the instructions to add the [ODBC driver](SQL-Server-connector)
-
 ## Setup connection file
 Add a yaml file with name "connections.yml" and following content:
 ``` yaml
 mssql_getstarted:
-  type: mssql
+  type: mysql
   hostname: my_server_name.database.windows.net
   database: my_database_name
   username: my_user_name
