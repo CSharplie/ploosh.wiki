@@ -1,0 +1,36 @@
+# Connection configuration
+## Definiton
+| Name                     | Mandatory | Default    | Description |
+|--------------------------|:---------:|:----------:|-------------|
+| credentials              | yes       |            | The authantication use a [google keyfile](https://googleapis.dev/python/google-api-core/latest/auth.html) encoded in base 64
+
+:warning: it's highly recommanded to use a [parameter](/Custom-parameters) to pass the credentials value
+
+## Exemple
+``` yaml
+bigquery_exemple:
+  type: bigquery
+  credentials: $var.gbq_sample_token
+```
+
+# Test case configuration
+## Definiton
+| Name              | Mandatory | Default                       | Description |
+|-------------------|:---------:|:-----------------------------:|-------------|
+| connection        | yes       |                               | The connection to use 
+| query             | yes       |                               | The query to execute to the database
+
+## Exemple
+``` yaml
+Exemple BigQuery:
+  source:
+    connection: bigquery_exemple
+    type: bigquery
+    query: | 
+        select * 
+            from `rh.employees`
+            where hire_date < "2000-01-01"
+  expected:
+    type: csv
+    path: data/employees_before_2000.csv
+```

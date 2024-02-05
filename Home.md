@@ -1,1 +1,129 @@
-Welcome to the ploosh wiki!
+# What is Ploosh?
+
+Ploosh is yaml based framework used to automatized the testing process in data projects. 
+
+
+## Connectors
+| Type      | Connectors |
+|-----------|:----------|
+| Databases | [![Big Query](images/bigquery.png)](Big-Query-connector) [![Databricks](images/databricks.png)](Databricks-connector) [![Snowflake](images/snowflake.png)](Snowflake-connector) [![Sql Server](images/mssql.png)](SQL-Server-connector) [![PostgreSQL](images/postgresql.png)](PostgreSQL-connector) [![MySQL](images/mysql.png)](MySQL-connector)
+| Files     | [![CSV](images/csv.png)](CSV-connector)
+| Others    | [![CSV](images/empty.png)](Empty-connector)
+| Not yet but soon    | ![Excel](images/excel.png) ![JSON](images/JSON.png) ![Oracle](images/oracle.png) 
+
+# Get started
+
+## Steps
+1. Install Ploosh package
+2. Setup connection file
+3. Setup test cases
+4. Run tests
+4. Get results
+
+## Install Ploosh package
+Install from [PyPi](https://pypi.org/project/ploosh/) package manager:
+``` shell
+pip install ploosh
+```
+
+:warning: To use Microsoft SQL Server connector on linux please follow the instructions to add the [ODBC driver](SQL-Server-connector)
+
+## Setup connection file
+Add a yaml file with name "connections.yml" and following content:
+``` yaml
+mssql_getstarted:
+  type: mssql
+  hostname: my_server_name.database.windows.net
+  database: my_database_name
+  username: my_user_name
+  // using a parameter is highly recommanded
+  password: $var.my_sql_server_password 
+```
+
+## Setup test cases
+Add a folder "test_cases" with a yaml file with any name. In this exemple "exemple.yaml". Add the following content:
+
+``` yaml
+Test aggregated data:
+  options:
+    sort:
+      - gender
+      - domain
+  source:
+    connection: mysql_demo
+    type: mysql
+    query: | 
+      select gender, right(email, length(email) - position("@" in email)) as domain, count(*) as count
+        from users
+        group by gender, domain
+  expected:
+    type: csv
+    path: ./data/test_target_agg.csv
+
+Test unvalid data:
+  source:
+    connection: mysql_demo
+    type: mysql
+    query: | 
+      select id, first_name, last_name, email, gender, ip_address
+        from users 
+        where email like "%%.gov"
+  expected:
+    type: empty
+```
+
+## Run tests
+``` shell
+ploosh --connections "connections.yml" --cases "test_cases" --export "JSON" --p_my_sql_server_password "mypassword"
+```
+
+![Execution result](images/execution.png)
+
+## Test results
+
+``` json
+[
+  {
+    "name": "Test aggregated data",
+    "state": "passed",
+    "source": {
+      "start": "2024-02-05T17:08:36Z",
+      "end": "2024-02-05T17:08:36Z",
+      "duration": 0.0032982
+    },
+    "expected": {
+      "start": "2024-02-05T17:08:36Z",
+      "end": "2024-02-05T17:08:36Z",
+      "duration": 6.0933333333333335e-05
+    },
+    "compare": {
+      "start": "2024-02-05T17:08:36Z",
+      "end": "2024-02-05T17:08:36Z",
+      "duration": 0.00046468333333333334
+    }
+  },
+  {
+    "name": "Test unvalid data",
+    "state": "failed",
+    "source": {
+      "start": "2024-02-05T17:08:36Z",
+      "end": "2024-02-05T17:08:36Z",
+      "duration": 0.00178865
+    },
+    "expected": {
+      "start": "2024-02-05T17:08:36Z",
+      "end": "2024-02-05T17:08:36Z",
+      "duration": 1.49e-05
+    },
+    "compare": {
+      "start": "2024-02-05T17:08:36Z",
+      "end": "2024-02-05T17:08:36Z",
+      "duration": 1.8333333333333333e-07
+    },
+    "error": {
+      "type": "count",
+      "message": "The count in source dataset (55) is differant than the count the in expected dataset (0)"
+    }
+  }
+]
+```
