@@ -9,7 +9,7 @@ Ploosh is yaml based framework used to automatized the testing process in data p
 | Databases | [![Big Query](images/bigquery.png)](Big-Query-connector) [![Databricks](images/databricks.png)](Databricks-connector) [![Snowflake](images/snowflake.png)](Snowflake-connector) [![Sql Server](images/mssql.png)](SQL-Server-connector) [![PostgreSQL](images/postgresql.png)](PostgreSQL-connector) [![MySQL](images/mysql.png)](MySQL-connector)
 | Files     | [![CSV](images/csv.png)](CSV-connector)
 | Others    | [![CSV](images/empty.png)](Empty-connector)
-| Not yet but soon    | ![Excel](images/excel.png) ![JSON](images/JSON.png) ![Oracle](images/oracle.png) 
+| Not yet but soon    | ![Excel](images/excel.png) ![JSON](images/json.png) ![Oracle](images/oracle.png) 
 
 # Get started
 
