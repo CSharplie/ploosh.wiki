@@ -33,7 +33,7 @@ mssql_getstarted:
   hostname: my_server_name.database.windows.net
   database: my_database_name
   username: my_user_name
-  // using a parameter is highly recommanded
+  // using a parameter is highly recommended
   password: $var.my_sql_server_password 
 ```
 
@@ -100,7 +100,7 @@ ploosh --connections "connections.yml" --cases "test_cases" --export "JSON" --p_
     }
   },
   {
-    "name": "Test unvalid data",
+    "name": "Test invalid data",
     "state": "failed",
     "source": {
       "start": "2024-02-05T17:08:36Z",
@@ -119,7 +119,7 @@ ploosh --connections "connections.yml" --cases "test_cases" --export "JSON" --p_
     },
     "error": {
       "type": "count",
-      "message": "The count in source dataset (55) is differant than the count the in expected dataset (0)"
+      "message": "The count in source dataset (55) is different than the count the in expected dataset (0)"
     }
   }
 ]
