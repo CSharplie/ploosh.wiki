@@ -1,6 +1,6 @@
 # What is Ploosh?
 
-Ploosh is yaml based framework used to automatized the testing process in data projects. It is designed to be simple to use and to be easily integrated in any CI/CD pipeline. It is also designed to be easily extended to support new data connectors.
+Ploosh is yaml based framework used to automatize the testing process in data projects. It is designed to be simple to use and to be easily integrated in any CI/CD pipelines and it is also designed to be easily extended to support new data connectors.
 
 ## Connectors
 | Type      | Connectors |
@@ -57,7 +57,7 @@ Test aggregated data:
     type: csv
     path: ./data/test_target_agg.csv
 
-Test unvalid data:
+Test invalid data:
   source:
     connection: mysql_demo
     type: mysql
@@ -119,7 +119,7 @@ ploosh --connections "connections.yml" --cases "test_cases" --export "JSON" --p_
     },
     "error": {
       "type": "count",
-      "message": "The count in source dataset (55) is different than the count the in expected dataset (0)"
+      "message": "The count in source dataset (55) is different than the count in the expected dataset (0)"
     }
   }
 ]
