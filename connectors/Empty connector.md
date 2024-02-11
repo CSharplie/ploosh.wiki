@@ -5,13 +5,13 @@ No connection is required by this connector
 
 # Test case configuration
 ## Test case configuration
-Test case configuration partameter is required by this connector
+Test case configuration parameter is required by this connector
 
-## Exemple
+## Example
 ``` yaml
-Exemple Empty:
+Example Empty:
   source:
-    connection: mysql_exemple
+    connection: mysql_example
     type: mysql
     query: | 
         select * 

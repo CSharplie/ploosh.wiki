@@ -1,30 +1,30 @@
 # Connection configuration
-## Definiton
+## Definition
 | Name                     | Mandatory | Default    | Description |
 |--------------------------|:---------:|:----------:|-------------|
-| credentials              | yes       |            | The authantication use a [google keyfile](https://googleapis.dev/python/google-api-core/latest/auth.html) encoded in base 64
+| credentials              | yes       |            | The authentication use a [google keyfile](https://googleapis.dev/python/google-api-core/latest/auth.html) encoded in base 64
 
-:warning: it's highly recommanded to use a [parameter](/Custom-parameters) to pass the credentials value
+:warning: it's highly recommended to use a [parameter](/Custom-parameters) to pass the credentials value
 
-## Exemple
+## Example
 ``` yaml
-bigquery_exemple:
+bigquery_example:
   type: bigquery
   credentials: $var.gbq_sample_token
 ```
 
 # Test case configuration
-## Definiton
+## Definition
 | Name              | Mandatory | Default                       | Description |
 |-------------------|:---------:|:-----------------------------:|-------------|
 | connection        | yes       |                               | The connection to use 
 | query             | yes       |                               | The query to execute to the database
 
-## Exemple
+## Example
 ``` yaml
-Exemple BigQuery:
+Example BigQuery:
   source:
-    connection: bigquery_exemple
+    connection: bigquery_example
     type: bigquery
     query: | 
         select * 

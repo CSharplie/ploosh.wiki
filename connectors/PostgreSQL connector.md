@@ -1,6 +1,6 @@
 # Connection configuration
 ## Password mode
-### Definiton
+### Definition
 | Name          | Mandatory | Default    | Description |
 |---------------|:---------:|:----------:|-------------|
 | mode          | no        |  password  | Change the connection mode. Can be "password" or "connection_string". "connection_string" mode allow to use a custom connection string.
@@ -11,11 +11,11 @@
 | port          | no        | 3306       | Port to use by the connection
 | ssl_context   | No        | False      | Set True if the server require a secure transport
 
-:warning: it's highly recommanded to use a [parameter](/Custom-parameters) to pass the password value
+:warning: it's highly recommended to use a [parameter](/Custom-parameters) to pass the password value
 
-### Exemple
+### Example
 ``` yaml
-postgresql_exemple:
+postgresql_example:
   type: postgresql
   hostname: ploosh.postgresql.database.azure.com
   database: SampleDB
@@ -24,33 +24,33 @@ postgresql_exemple:
   ssl_context: true
 ```
 
-### Definiton
+### Definition
 ## Connection string mode
 | Name              | Mandatory | Default                       | Description |
 |-------------------|:---------:|:-----------------------------:|-------------|
 | mode              | no        |  password                     | Use "connection_string" value to use custom connection_string
-| connection_string | yes       |                               | Connection string use to acces in the database. Refer to [SQLAlchemy documentation](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) to get the accepted format
+| connection_string | yes       |                               | Connection string use to access in the database. Refer to [SQLAlchemy documentation](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html) to get the accepted format
 
-### Exemple
+### Example
 ``` yaml
-postgresql_exemple:
+postgresql_example:
   type: postgresql
   mode: connection_string
   connection_string: "postgresql+pg8000://sa_ploosh:$var.sa_ploosh_password@ploosh.postgresql.database.azure.com/SampleDB"
 ```
 
 # Test case configuration
-## Definiton
+## Definition
 | Name              | Mandatory | Default                       | Description |
 |-------------------|:---------:|:-----------------------------:|-------------|
 | connection        | yes       |                               | The connection to use 
 | query             | yes       |                               | The query to execute to the database
 
-## Exemple
+## Example
 ``` yaml
-Exemple PostgreSQL:
+Example PostgreSQL:
   source:
-    connection: postgresql_exemple
+    connection: postgresql_example
     type: postgresql
     query: | 
         select * 

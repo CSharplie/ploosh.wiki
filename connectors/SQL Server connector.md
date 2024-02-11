@@ -7,7 +7,7 @@ ODBC Driver 18 must be installed on the executing computer.
 
 # Connection configuration
 ## Password mode
-### Definiton
+### Definition
 | Name                       | Mandatory | Default                       | Description |
 |----------------------------|:---------:|:-----------------------------:|-------------|
 | mode                       | no        |  password                     | Change the connection mode. Can be "password" or "connection_string". "connection_string" mode allow to use a custom connection string.
@@ -20,11 +20,11 @@ ODBC Driver 18 must be installed on the executing computer.
 | encrypt                    | no        | yes                           | Encrypt the connection
 | driver                     | no        | ODBC Driver 18 for SQL Server | Driver to use by the connection
 
-:warning: it's highly recommanded to use a [parameter](/Custom-parameters) to pass the password value
+:warning: it's highly recommended to use a [parameter](/Custom-parameters) to pass the password value
 
-### Exemple
+### Example
 ``` yaml
-mssql_exemple:
+mssql_example:
   type: mssql
   hostname: ploosh.database.windows.net
   database: SampleDB
@@ -32,33 +32,33 @@ mssql_exemple:
   password: $var.sa_ploosh_password 
 ```
 
-### Definiton
+### Definition
 ## Connection string mode
 | Name              | Mandatory | Default                       | Description |
 |-------------------|:---------:|:-----------------------------:|-------------|
 | mode              | no        |  password                     | Use "connection_string" value to use custom connection_string
-| connection_string | yes       |                               | Connection string use to acces in the database. Refer to [SQLAlchemy documentation](https://docs.sqlalchemy.org/en/20/dialects/mssql.html) to get the accepted format
+| connection_string | yes       |                               | Connection string use to access in the database. Refer to [SQLAlchemy documentation](https://docs.sqlalchemy.org/en/20/dialects/mssql.html) to get the accepted format
 
-### Exemple
+### Example
 ``` yaml
-mssql_exemple:
+mssql_example:
   type: mssql
   mode: connection_string
   connection_string: "mssql+pyodbc://ploosh01:1433/SampleDB?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes&authentication=ActiveDirectoryIntegrated"
 ```
 
 # Test case configuration
-## Definiton
+## Definition
 | Name              | Mandatory | Default                       | Description |
 |-------------------|:---------:|:-----------------------------:|-------------|
 | connection        | yes       |                               | The connection to use 
 | query             | yes       |                               | The query to execute to the database
 
-## Exemple
+## Example
 ``` yaml
-Exemple SQL Server:
+Example SQL Server:
   source:
-    connection: mssql_exemple
+    connection: mssql_example
     type: mssql
     query: | 
         select * 

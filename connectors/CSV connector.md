@@ -8,11 +8,11 @@ No connection is required by this connector
 | path              | yes       |                               | Path to the CSV 
 | delimiter         | no        |  ,                            | Column delimiter
 
-## Exemple
+## Example
 ``` yaml
-Exemple CSV:
+Example CSV:
   source:
-    connection: mysql_exemple
+    connection: mysql_example
     type: mysql
     query: | 
         select * 

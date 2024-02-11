@@ -1,20 +1,20 @@
 # Connection configuration
-## Definiton
+## Definition
 | Name                     | Mandatory | Default    | Description |
 |--------------------------|:---------:|:----------:|-------------|
-| account_identifier       | yes       |            | Account identifier of snowflake instence
+| account_identifier       | yes       |            | Account identifier of snowflake instance
 | username                 | yes       |            | User name
 | password                 | yes       |            | User password
 | database                 | no        | null       | Target database name
 | schema                   | no        | null       | Target schema name
-| warehouse                | no        | null       | Target wharehouse name
+| warehouse                | no        | null       | Target warehouse name
 | role                     | no        | null       | Target role name
 
-:warning: it's highly recommanded to use a [parameter](/Custom-parameters) to pass the password value
+:warning: it's highly recommended to use a [parameter](/Custom-parameters) to pass the password value
 
-## Exemple
+## Example
 ``` yaml
-snowflake_exemple:
+snowflake_example:
   type: snowflake
   account_identifier: bjpwtqg-kt67582
   schema: PUBLIC
@@ -25,17 +25,17 @@ snowflake_exemple:
 ```
 
 # Test case configuration
-## Definiton
+## Definition
 | Name              | Mandatory | Default                       | Description |
 |-------------------|:---------:|:-----------------------------:|-------------|
 | connection        | yes       |                               | The connection to use 
 | query             | yes       |                               | The query to execute to the database
 
-## Exemple
+## Example
 ``` yaml
-Exemple Snowflake:
+Example Snowflake:
   source:
-    connection: snowflake_exemple
+    connection: snowflake_example
     type: snowflake
     query: | 
         select * 

@@ -1,5 +1,5 @@
 # Connection configuration
-## Definiton
+## Definition
 | Name                     | Mandatory | Default    | Description |
 |--------------------------|:---------:|:----------:|-------------|
 | token                    | yes       |            | a token generated from databricks. See the [documentation](https://docs.databricks.com/en/dev-tools/auth/pat.html)
@@ -7,9 +7,9 @@
 | database                 | yes       |            | name of the database
 | http_path                | yes       |            | the value is available on [JDBC/ODBC](https://docs.databricks.com/en/integrations/compute-details.html) settings 
 
-## Exemple
+## Example
 ``` yaml
-databricks_exemple:
+databricks_example:
   type: databricks
   hostname: adb-myproject.8.azuredatabricks.net
   database: default
@@ -18,18 +18,18 @@ databricks_exemple:
 ```
 
 # Test case configuration
-## Definiton
+## Definition
 | Name              | Mandatory | Default                       | Description |
 |-------------------|:---------:|:-----------------------------:|-------------|
 | connection        | yes       |                               | The connection to use 
 | query             | yes       |                               | The query to execute to the database
 
 
-## Exemple
+## Example
 ``` yaml
-Exemple Databricks:
+Example Databricks:
   source:
-    connection: databricks_exemple
+    connection: databricks_example
     type: databricks
     query: | 
         select * 

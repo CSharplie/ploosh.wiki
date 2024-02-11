@@ -1,7 +1,6 @@
 # What is Ploosh?
 
-Ploosh is yaml based framework used to automatized the testing process in data projects. 
-
+Ploosh is yaml based framework used to automatized the testing process in data projects. It is designed to be simple to use and to be easily integrated in any CI/CD pipeline. It is also designed to be easily extended to support new data connectors.
 
 ## Connectors
 | Type      | Connectors |
@@ -39,7 +38,7 @@ mssql_getstarted:
 ```
 
 ## Setup test cases
-Add a folder "test_cases" with a yaml file with any name. In this exemple "exemple.yaml". Add the following content:
+Add a folder "test_cases" with a yaml file with any name. In this example "example.yaml". Add the following content:
 
 ``` yaml
 Test aggregated data:
