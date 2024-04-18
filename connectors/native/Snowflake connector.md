@@ -1,3 +1,5 @@
+This connector allows to connect to a Snowflake instance and execute SQL queries.
+
 # Connection configuration
 ## Definition
 | Name                     | Mandatory | Default    | Description |

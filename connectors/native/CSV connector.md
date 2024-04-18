@@ -1,3 +1,5 @@
+This connector is used to read CSV files from local file system.
+
 # Connection configuration
 No connection is required by this connector
 

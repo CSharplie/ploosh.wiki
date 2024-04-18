@@ -3,12 +3,12 @@
 Ploosh is yaml based framework used to automatize the testing process in data projects. It is designed to be simple to use and to be easily integrated in any CI/CD pipelines and it is also designed to be easily extended to support new data connectors.
 
 ## Connectors
-| Type      | Connectors |
-|-----------|:----------|
-| Databases | [![Big Query](images/bigquery.png)](Big-Query-connector) [![Databricks](images/databricks.png)](Databricks-connector) [![Snowflake](images/snowflake.png)](Snowflake-connector) [![Sql Server](images/mssql.png)](SQL-Server-connector) [![PostgreSQL](images/postgresql.png)](PostgreSQL-connector) [![MySQL](images/mysql.png)](MySQL-connector)
-| Files     | [![CSV](images/csv.png)](CSV-connector)
-| Others    | [![CSV](images/empty.png)](Empty-connector)
-| Not yet but soon    | ![Excel](images/excel.png) ![JSON](images/json.png) ![Oracle](images/oracle.png) 
+| Type      | Native connectors | Spark connectors
+|-----------|:----------|:----------|
+| Databases | [![Big Query](images/bigquery.png)](Big-Query-connector) [![Databricks](images/databricks.png)](Databricks-connector) [![Snowflake](images/snowflake.png)](Snowflake-connector) [![Sql Server](images/mssql.png)](SQL-Server-connector) [![PostgreSQL](images/postgresql.png)](PostgreSQL-connector) [![MySQL](images/mysql.png)](MySQL-connector) | [![SQL](images/sql.png)](SQL-Spark-connector)
+| Files     | [![CSV](images/csv.png)](CSV-Spark-connector) | [![Delta](images/delta.png)](Delta-Spark-connector) [![CSV](images/csv.png)](CSV-connector)
+| Others    | [![CSV](images/empty.png)](Empty-connector) | [![Empty](images/empty.png)](Empty-Spark-connector)
+| Not yet but soon    | ![Excel](images/excel.png) ![JSON](images/json.png) ![Oracle](images/oracle.png) | ![Parquet](images/parquet.png)
 
 # Get started
 
@@ -124,3 +124,8 @@ ploosh --connections "connections.yml" --cases "test_cases" --export "JSON" --p_
   }
 ]
 ```
+
+# Run with spark
+It's possible to run the tests with spark. To do that, you need to install the spark package or use a platform that already has it installed like Databricks or Microsoft Fabric.
+
+See the [Spark connector](Spark) for more information.

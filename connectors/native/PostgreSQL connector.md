@@ -1,3 +1,5 @@
+This connector allows to connect to a PostgreSQL database and execute SQL queries.
+
 # Connection configuration
 ## Password mode
 ### Definition

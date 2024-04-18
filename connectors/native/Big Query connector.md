@@ -1,20 +1,18 @@
+This connector allows you to connect to a bigquery instance and execute SQL queries.
+
 # Connection configuration
 ## Definition
 | Name                     | Mandatory | Default    | Description |
 |--------------------------|:---------:|:----------:|-------------|
-| token                    | yes       |            | a token generated from databricks. See the [documentation](https://docs.databricks.com/en/dev-tools/auth/pat.html)
-| hostname                 | yes       |            | url to databricks
-| database                 | yes       |            | name of the database
-| http_path                | yes       |            | the value is available on [JDBC/ODBC](https://docs.databricks.com/en/integrations/compute-details.html) settings 
+| credentials              | yes       |            | The authentication use a [google keyfile](https://googleapis.dev/python/google-api-core/latest/auth.html) encoded in base 64
+
+:warning: it's highly recommended to use a [parameter](/Custom-parameters) to pass the credentials value
 
 ## Example
 ``` yaml
-databricks_example:
-  type: databricks
-  hostname: adb-myproject.8.azuredatabricks.net
-  database: default
-  token:  $var.databricks_token
-  http_path: /sql/1.0/warehouses/da000000000000000
+bigquery_example:
+  type: bigquery
+  credentials: $var.gbq_sample_token
 ```
 
 # Test case configuration
@@ -24,13 +22,12 @@ databricks_example:
 | connection        | yes       |                               | The connection to use 
 | query             | yes       |                               | The query to execute to the database
 
-
 ## Example
 ``` yaml
-Example Databricks:
+Example BigQuery:
   source:
-    connection: databricks_example
-    type: databricks
+    connection: bigquery_example
+    type: bigquery
     query: | 
         select * 
             from `rh.employees`

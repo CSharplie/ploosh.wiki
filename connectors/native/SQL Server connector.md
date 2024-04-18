@@ -1,3 +1,5 @@
+This connector allows to connect to a SQL Server database and execute SQL queries.
+
 # Requirements
 ODBC Driver 18 must be installed on the executing computer.
 
