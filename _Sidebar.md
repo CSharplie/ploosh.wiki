@@ -1,3 +1,8 @@
+## Configuration
+ * [Command line](Command-line)
+ * [Options](Options)
+ * [Spark mode](Spark)
+
 ## Connectors
   * Native connectors
     * Databases
@@ -7,6 +12,7 @@
       * [PostgreSQL](PostgreSQL-connector)
       * [Snowflake](Snowflake-connector)
       * [SQL Server](SQL-Server-connector)
+      * [ODBC](ODBC-connector)
     * Files
       * [CSV](CSV-connector)
     * Others
