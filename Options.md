@@ -79,3 +79,21 @@ Example:
     connection: my_connection
     query: select * from my_table
 ```
+
+# Trim
+The `trim` option allow to trim the string columns before the comparison. The `trim` option is a list of columns to trim. The columns are defined by their name.
+
+## Example
+``` yaml
+Example:
+  options:
+    trim:
+      - column_to_trim_1
+      - column_to_trim_2
+  source:
+    connection: my_connection
+    query: select * from my_table
+  expected:
+    connection: my_connection
+    query: select * from my_table
+```

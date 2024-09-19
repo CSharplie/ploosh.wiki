@@ -55,9 +55,9 @@ Example MySQL:
     connection: mysql_example
     type: mysql
     query: | 
-        select * 
-            from employees
-            where hire_date < "2000-01-01"
+      select * 
+          from employees
+          where hire_date < "2000-01-01"
   expected:
     type: csv
     path: data/employees_before_2000.csv

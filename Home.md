@@ -6,9 +6,9 @@ Ploosh is yaml based framework used to automatize the testing process in data pr
 | Type      | Native connectors | Spark connectors
 |-----------|:----------|:----------|
 | Databases | [![Big Query](images/bigquery.png)](Big-Query-connector) [![Databricks](images/databricks.png)](Databricks-connector) [![Snowflake](images/snowflake.png)](Snowflake-connector) [![Sql Server](images/mssql.png)](SQL-Server-connector) [![PostgreSQL](images/postgresql.png)](PostgreSQL-connector) [![MySQL](images/mysql.png)](MySQL-connector) | [![SQL](images/sql.png)](SQL-Spark-connector)
-| Files     | [![CSV](images/csv.png)](CSV-Spark-connector) | [![Delta](images/delta.png)](Delta-Spark-connector) [![CSV](images/csv.png)](CSV-connector)
+| Files     | [![CSV](images/csv.png)](CSV-Spark-connector) [![Excel](images/excel.png)](Excel-connector) | [![Delta](images/delta.png)](Delta-Spark-connector) [![CSV](images/csv.png)](CSV-connector)
 | Others    | [![CSV](images/empty.png)](Empty-connector) | [![Empty](images/empty.png)](Empty-Spark-connector)
-| Not yet but soon    | ![Excel](images/excel.png) ![JSON](images/json.png) ![Oracle](images/oracle.png) | ![Parquet](images/parquet.png)
+| Not yet but soon    | ![JSON](images/json.png) ![Oracle](images/oracle.png) | ![Parquet](images/parquet.png)
 
 # Get started
 

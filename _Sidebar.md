@@ -15,6 +15,7 @@
       * [ODBC](ODBC-connector)
     * Files
       * [CSV](CSV-connector)
+      * [Excel](Excel-connector)
     * Others
       * [Empty](Empty-connector)
   * Spark connectors
