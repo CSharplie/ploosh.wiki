@@ -9,6 +9,8 @@ No connection is required by this connector
 |-------------------|:---------:|:-----------------------------:|-------------|
 | path              | yes       |                               | Path to the CSV 
 | delimiter         | no        |  ,                            | Column delimiter
+| infer             | no        |  True                         | Infer the column names
+| names             | no        |  None                         | Sequence of column labels to apply
 
 ## Example
 ``` yaml
