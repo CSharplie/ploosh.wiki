@@ -14,6 +14,12 @@ No connection is required by this connector
 | path              | yes       |                               | Path to the CSV
 | delimiter         | no        |  ,                            | Column delimiter
 | header            | no        |  true                         | Use the first row as header
+| inferSchema       | no        |  False                        | Infers the input schema automatically from data
+| multiline         | no        |  False                        | Parse one record, which may span multiple lines, per file
+| quote             | no        |  '"'                          | Character used to denote the start and end of a quoted item
+| encoding         | no        |  'UTF-8'                       | Column delimiter
+| lineSep          | no        |  "\n"                          | Column delimiter
+
 
 ## Example
 ``` yaml
@@ -21,6 +27,9 @@ Example CSV Spark:
   source:
     type: csv_spark
     path: data/employees/*.csv
+    multiline: False
+    inferSchema: False
+    encoding: "UTF-8" 
   expected:
     type: sql_spark
     query: |
