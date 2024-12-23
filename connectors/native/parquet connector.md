@@ -22,7 +22,7 @@ Example PARQUET:
     filters:
         - column: "id"
           operator: "!="
-          value: "2"
+          value: 2
           path: ../data/parquet/source/example.parquet
 
   expected:
