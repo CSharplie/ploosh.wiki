@@ -18,12 +18,13 @@ No connection is required by this connector
 Example PARQUET:
   source:
     type: parquet
+    path: ../data/parquet/source/example.parquet
     columns:  ["id", "name"]
     filters:
         - column: "id"
           operator: "!="
           value: 2
-          path: ../data/parquet/source/example.parquet
+
 
   expected:
     type: csv
